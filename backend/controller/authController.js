@@ -42,13 +42,13 @@ const logoutController = async(req, res, next) => {
             secure: process.env.NODE_ENV === 'production',
             sameSite: 'strict',
         })
+        return res.status(200).json({message:"Logout successful"})
     }
     catch(error)
     {
         next(error)
     }
 
-    return res.status(200).json({message:"Logout successful"})
 }
 
 module.exports = {registerUserController, loginController, logoutController};

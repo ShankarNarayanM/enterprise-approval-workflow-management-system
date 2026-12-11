@@ -117,16 +117,16 @@ const logoutUser = async (userData, token) => {
     {
         await RevokedToken.create({
             jti: token.jti,
-            userId: userData.id,
+            userId: userData._id,
             revokedAt: new Date(),
             expiresAt: new Date(token.exp * 1000),
         })
 
         await AuditLog.create({
             action: 'LOGOUT_SUCCESS',
-            actor: {email: user.email, role: user.role},
+            actor: {email: userData.email, role: userData.role},
             entityType: 'AUTH',
-            entityId: user._id.toString()
+            entityId: userData._id.toString()
         })
     }
 }

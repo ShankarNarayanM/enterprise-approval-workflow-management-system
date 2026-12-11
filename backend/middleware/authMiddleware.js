@@ -36,7 +36,7 @@ const protect = async (req, res, next) => {
 
         req.tokenPayload = decoded;
         req.user = user
-        next();
+        return next();
     }
     catch(err)
     {
