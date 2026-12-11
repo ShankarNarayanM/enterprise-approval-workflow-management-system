@@ -1,8 +1,9 @@
+const {ROLES} = require('../models/constants');
 
 const validateUser = (req, res, next) => {
-    const { username, email,password } = req.body;
+    const { name, email,passwordHash, role } = req.body;
 
-    if (!username || !email || !password) {
+    if (!name || !email || !passwordHash) {
         return res.status(400).json({ message: "All fields are required" });
     }
 
@@ -11,8 +12,12 @@ const validateUser = (req, res, next) => {
         return res.status(400).json({ message: "Invalid email format" });
     }
 
-    if (password.length < 6) {
+    if (passwordHash.length < 6) {
         return res.status(400).json({ message: "Password must be at least 6 characters long" });
+    }
+
+    if(role && !ROLES.includes(role)) {
+        return res.status(400).json({ message: `Invalid role. Allowed roles are: ${ROLES.join(', ')}` });
     }
 
     next();

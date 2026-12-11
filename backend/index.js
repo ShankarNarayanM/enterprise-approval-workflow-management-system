@@ -2,20 +2,24 @@
 const express = require("express");
 const dotenv = require("dotenv");
 const connectDB = require("./config/db");
-const userRoutes = require("./routes/authRoutes");
+const authRoutes = require("./routes/authRoutes");
+const cookieParser = require('cookie-parser');
+const errorHandler = require('./middleware/errorMiddleware');
 
 //create an express app
 dotenv.config();
-const app = express(); 
 
+const app = express(); 
+app.use(cookieParser());
 app.use(express.json());
 
 app.get('/health',(req, res) => {
     res.send('Server is up and running healthy');
 });
 
-app.use("/api", userRoutes);
+app.use("/api/auth", authRoutes);
 
+app.use(errorHandler);
 const PORT = process.env.PORT || 3000; 
 
 const startServer = async () => {

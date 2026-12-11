@@ -13,6 +13,12 @@ const errorHandler = (err, req, res, next) => {
         message = Object.values(err.errors).map(val => val.message).join(', ');
     }
 
+    if(err.name === 'JsonWebTokenError' || err.name === 'TokenExpiredError')
+    {
+        statusCode = 401;
+        message = "Invalid token";
+    }
+
     res.status(statusCode).json({ message });
 }
 
