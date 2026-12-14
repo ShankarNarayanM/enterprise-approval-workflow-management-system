@@ -1,7 +1,7 @@
 'use strict';
 
 const { Schema } = require('mongoose');
-const { ROLES, DECISION_OUTCOMES, STATUSES } = require('../constants');
+const { ROLES, DECISION_OUTCOMES, STATUSES } = require('./constants');
 
 /** request_sla (embedded, 1:1) — dueAt = submittedAt + slaHours */
 const RequestSlaSchema = new Schema(

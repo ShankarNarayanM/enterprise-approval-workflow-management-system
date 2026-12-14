@@ -2,12 +2,12 @@
 
 const { Schema, model } = require('mongoose');
 const { CATEGORIES, PRIORITIES, STATUSES } = require('./constants');
-const UserRefSchema = require('./schemas/userRef');
+const UserRefSchema = require('./userRef');
 const {
   RequestSlaSchema,
   RequestDecisionSchema,
   RequestHistoryEntrySchema,
-} = require('./schemas/requestSubdocs');
+} = require('./requestSubdocs');
 
 const RequestSchema = new Schema(
   {
