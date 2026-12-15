@@ -314,7 +314,6 @@ const getRequests = async (queryFilters, currentUser) => {
     const filter = { deleted: false };
 
     if (queryFilters.status) {
-
         filter.status = queryFilters.status.toUpperCase();
     }
     if (currentUser.role === 'USER') {
